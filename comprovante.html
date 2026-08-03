@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comprovante · DK Barbearia</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body{ min-height:100vh; padding:28px 16px;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(225,29,27,.14), transparent 55%), var(--bg); }
+  .ticket{ width:min(440px,100%); margin:0 auto; position:relative; z-index:2; }
+  .invalid{ margin:60px auto 0; }
+  .tk-top{ background:linear-gradient(180deg, rgba(225,29,27,.12), var(--surface) 60%);
+    border:1px solid var(--line); border-bottom:0; border-radius:16px 16px 0 0; padding:32px 28px 26px; text-align:center; }
+  .tk-logo{ width:64px; height:64px; border-radius:12px; margin:0 auto 16px; box-shadow:0 0 0 1px var(--line); }
+  .tk-check{ width:60px; height:60px; border-radius:50%; background:rgba(43,214,103,.12); border:2px solid #2bd667;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+  .tk-check svg{ width:32px; height:32px; stroke:#2bd667; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .tk-top h1{ font-family:var(--ff-display); text-transform:uppercase; font-size:1.7rem; margin:0 0 4px; letter-spacing:.02em; }
+  .tk-top .sub{ font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.18em; font-size:12px; color:#2bd667; }
+
+  /* perfuração */
+  .tk-notch{ position:relative; height:24px; background:var(--surface); border-left:1px solid var(--line); border-right:1px solid var(--line); }
+  .tk-notch::before, .tk-notch::after{ content:""; position:absolute; top:50%; width:24px; height:24px; border-radius:50%;
+    background:var(--bg); transform:translateY(-50%); }
+  .tk-notch::before{ left:-13px; box-shadow:inset -1px 0 0 var(--line); }
+  .tk-notch::after{ right:-13px; box-shadow:inset 1px 0 0 var(--line); }
+  .tk-dash{ position:absolute; top:50%; left:18px; right:18px; transform:translateY(-50%); border-top:2px dashed var(--line); }
+
+  .tk-body{ background:var(--surface); border:1px solid var(--line); border-top:0; border-bottom:0; padding:6px 28px 8px; }
+  .tk-row{ display:flex; align-items:flex-start; gap:14px; padding:15px 0; border-bottom:1px solid var(--line-soft); }
+  .tk-row:last-child{ border-bottom:0; }
+  .tk-row .ic{ width:38px; height:38px; flex:none; border-radius:9px; background:var(--surface-2); color:var(--red);
+    display:flex; align-items:center; justify-content:center; }
+  .tk-row .ic svg{ width:19px; height:19px; }
+  .tk-row .lbl{ font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.1em; font-size:11px; color:var(--muted); display:block; margin-bottom:3px; }
+  .tk-row .val{ color:var(--cream); font-size:1.05rem; line-height:1.3; }
+  .tk-row .val b{ font-family:var(--ff-cond); }
+  .tk-price .val{ font-family:var(--ff-display); color:var(--red); font-size:1.5rem; }
+  .tk-ref{ font-family:monospace; letter-spacing:.12em; color:var(--cream-dim); }
+
+  .tk-foot{ background:var(--surface); border:1px solid var(--line); border-top:0; border-radius:0 0 16px 16px; padding:20px 28px 26px; }
+  .tk-foot .btn{ margin-bottom:10px; }
+  .tk-note{ text-align:center; color:var(--muted); font-size:.82rem; margin:14px 0 0; line-height:1.5; }
+  .tk-note .r{ color:var(--red); }
+
+  .invalid{ text-align:center; color:var(--muted); max-width:360px; }
+  .invalid .big{ font-family:var(--ff-display); text-transform:uppercase; font-size:1.8rem; color:var(--cream-dim); margin:0 0 10px; }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="ticket" id="ticket" style="display:none">
+  <div class="tk-top">
+    <img class="tk-logo" src="assets/Dk_logo.jpg" alt="DK Barbearia">
+    <div class="tk-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-12"/></svg></div>
+    <h1>Confirmado!</h1>
+    <div class="sub">Agendamento garantido</div>
+  </div>
+  <div class="tk-notch"><div class="tk-dash"></div></div>
+  <div class="tk-body" id="tk-body"><!-- rows injected --></div>
+  <div class="tk-foot">
+    <a class="btn btn-red btn-block btn-lg" id="btn-cal" href="#" download="agendamento-dk.ics">+ Adicionar ao meu calendário</a>
+    <a class="btn btn-ghost btn-block" id="btn-map" href="#" target="_blank" rel="noopener">Como chegar</a>
+    <a class="btn btn-wa btn-block" id="btn-wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <p class="tk-note">Atendimento <span class="r">por agendamento</span>. Em caso de imprevisto, avise com antecedência pelo WhatsApp.<br>Salve esta página nos favoritos pra acessar quando quiser.</p>
+  </div>
+</div>
+
+<div class="invalid" id="invalid" style="display:none">
+  <div class="big">Comprovante não encontrado</div>
+  <p>Este link parece incompleto ou expirou. Faça seu agendamento novamente no site.</p>
+  <a class="btn btn-red btn-lg" href="index.html" style="margin-top:10px">Voltar e agendar</a>
+</div>
+
+<script src="assets/data.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  function b64dec(str){ try{ return JSON.parse(decodeURIComponent(escape(atob(str)))); }catch(e){ return null; } }
+
+  const raw=location.hash.replace(/^#/,'');
+  const b = raw ? b64dec(raw) : null;
+  if(!b || !b.ref){ $('#invalid').style.display='block'; return; }
+
+  const I={
+    cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20M8.5 8.5L11 11"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4L13.4 20.6a2 2 0 01-2.8 0l-7-7a1 1 0 01-.3-.7V4a1 1 0 011-1h8.9a1 1 0 01.7.3l7 7a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>',
+    hash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>',
+  };
+
+  // linhas do comprovante
+  $('#tk-body').innerHTML = [
+    ['cut','Serviço', b.service],
+    ['cal','Dia', cap(b.datePretty)],
+    ['clock','Horário', b.time + (b.dur? ` <b style="color:var(--muted);font-size:.85em">(~${b.dur} min)</b>`:'')],
+    ['pin','Onde', DK.info.address + ' · ' + DK.info.city],
+    ['tag','Valor', `R$ ${b.price}`, 'tk-price'],
+    ['hash','Código', `<span class="tk-ref">${b.ref}</span>`],
+  ].map(([ic,lbl,val,extra])=>`
+    <div class="tk-row ${extra||''}">
+      <span class="ic">${I[ic]}</span>
+      <div><span class="lbl">${lbl}</span><div class="val">${val}</div></div>
+    </div>`).join('');
+
+  // como chegar
+  $('#btn-map').href = `https://www.google.com/maps?q=${encodeURIComponent(DK.info.address+', '+DK.info.city)}`;
+  // whatsapp
+  $('#btn-wa').href = `https://wa.me/${DK.info.phone}?text=${encodeURIComponent(`Olá! Tenho um agendamento (ref ${b.ref}) na DK Barbearia e gostaria de falar sobre ele.`)}`;
+
+  // arquivo .ics pro calendário (com lembrete 2h antes)
+  $('#btn-cal').href = buildICS(b);
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function buildICS(b){
+    const [hh,mm]=b.time.split(':').map(Number);
+    const start = b.dateKey.replace(/-/g,'') + 'T' + pad(hh)+pad(mm)+'00';
+    const endD = new Date(b.dateKey+'T'+b.time+':00'); endD.setMinutes(endD.getMinutes() + (b.dur||40));
+    const end = endD.getFullYear()+pad(endD.getMonth()+1)+pad(endD.getDate())+'T'+pad(endD.getHours())+pad(endD.getMinutes())+'00';
+    const ics=[
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DK Barbearia//PT-BR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:'+b.ref+'@dkbarbearia','SUMMARY:DK Barbearia — '+b.service,
+      'DTSTART:'+start,'DTEND:'+end,
+      'LOCATION:'+ (DK.info.address+', '+DK.info.city).replace(/,/g,'\\,'),
+      'DESCRIPTION:Agendamento DK Barbearia. Serviço: '+b.service+'. Valor R$ '+b.price+'. Ref '+b.ref+'.',
+      'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Lembrete — corte na DK Barbearia','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  }
+  function cap(s){ return s? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+
+  document.title = `Comprovante ${b.ref} · DK Barbearia`;
+  $('#ticket').style.display='block';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda · DK Barbearia</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body{ padding-bottom:40px; }
+  .ag-nav{ position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; background:rgba(12,10,10,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .ag-nav .left{ display:flex; align-items:center; gap:13px; }
+  .ag-nav img{ width:42px; height:42px; border-radius:7px; }
+  .ag-nav b{ font-family:var(--ff-display); font-size:18px; letter-spacing:.02em; }
+  .ag-nav b span{ color:var(--red); }
+  .ag-nav small{ display:block; font-family:var(--ff-cond); font-size:10px; letter-spacing:.3em; color:var(--muted); text-transform:uppercase; }
+  .ag-nav .right{ display:flex; gap:10px; align-items:center; }
+  .logout{ background:none; border:1px solid var(--line); color:var(--muted); width:42px; height:42px; border-radius:9px; display:flex; align-items:center; justify-content:center; transition:.15s; }
+  .logout:hover{ border-color:var(--red); color:#fff; }
+  .logout svg{ width:18px; height:18px; }
+  .ag-wrap{ max-width:860px; margin:0 auto; padding:26px 18px; position:relative; z-index:2; }
+
+  .ag-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:26px; }
+  .stat{ background:var(--surface); border:1px solid var(--line-soft); border-radius:12px; padding:18px 20px; }
+  .stat b{ font-family:var(--ff-display); font-size:2.2rem; line-height:1; color:#fff; display:block; }
+  .stat b.r{ color:var(--red); }
+  .stat span{ font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.1em; font-size:11px; color:var(--muted); }
+
+  .ag-bar{ display:flex; gap:10px; align-items:center; margin-bottom:20px; flex-wrap:wrap; }
+  .seg{ display:flex; background:var(--surface); border:1px solid var(--line-soft); border-radius:10px; padding:4px; flex-wrap:nowrap; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .seg::-webkit-scrollbar{ display:none; }
+  .seg button{ background:none; border:0; color:var(--muted); padding:9px 15px; border-radius:7px; font-family:var(--ff-cond);
+    text-transform:uppercase; letter-spacing:.06em; font-size:13px; transition:.15s; position:relative; white-space:nowrap; }
+  .seg button.on{ background:var(--red); color:#fff; }
+  .seg button .badge2{ position:absolute; top:1px; right:2px; min-width:16px; height:16px; padding:0 4px; border-radius:9px;
+    background:var(--red); color:#fff; font-family:var(--ff-body); font-size:10px; line-height:16px; font-weight:700; }
+  .seg button.on .badge2{ background:#fff; color:var(--red); }
+  .ag-bar .btn{ margin-left:auto; }
+
+  .day-group{ margin-bottom:26px; }
+  .day-head{ display:flex; align-items:center; gap:12px; margin:0 0 14px; }
+  .day-head h3{ font-family:var(--ff-display); text-transform:uppercase; font-size:1.15rem; margin:0; letter-spacing:.02em; white-space:nowrap; }
+  .day-head .count{ font-family:var(--ff-cond); font-size:12px; color:var(--muted); background:var(--surface-2); padding:3px 10px; border-radius:20px; white-space:nowrap; }
+  .day-head .ln{ flex:1; height:1px; background:var(--line-soft); }
+
+  .appt{ display:flex; align-items:center; gap:16px; background:var(--surface); border:1px solid var(--line-soft);
+    border-left:3px solid var(--red); border-radius:10px; padding:14px 16px; margin-bottom:10px; transition:.15s; }
+  .appt.done{ opacity:.55; border-left-color:#2bd667; }
+  .appt.cancel{ opacity:.45; border-left-color:var(--faint); }
+  .appt.cancel .a-main b{ text-decoration:line-through; }
+  .appt .a-time{ font-family:var(--ff-display); font-size:1.5rem; color:#fff; min-width:62px; text-align:center; line-height:1; }
+  .appt .a-main{ flex:1; min-width:0; }
+  .appt .a-main b{ font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.02em; font-size:1.05rem; display:block; }
+  .appt .a-main span{ color:var(--muted); font-size:.9rem; }
+  .appt .a-main .src{ font-size:10px; font-family:monospace; color:var(--faint); border:1px solid var(--line); padding:1px 6px; border-radius:4px; margin-left:6px; text-transform:uppercase; }
+  .appt .a-price{ font-family:var(--ff-display); color:var(--red); font-size:1.2rem; white-space:nowrap; }
+  .appt .a-acts{ display:flex; gap:8px; }
+  .ic-btn{ width:38px; height:38px; border-radius:9px; border:1px solid var(--line); background:var(--surface-2); color:var(--cream-dim);
+    display:flex; align-items:center; justify-content:center; transition:.15s; cursor:pointer; }
+  .ic-btn svg{ width:18px; height:18px; }
+  .ic-btn:hover{ border-color:var(--red); color:#fff; }
+  .ic-btn.ok:hover{ border-color:#2bd667; color:#2bd667; }
+  .ic-btn.wa:hover{ border-color:#2bd667; color:#2bd667; }
+
+  /* plano request cards */
+  .preq{ display:flex; align-items:center; gap:16px; background:var(--surface); border:1px solid var(--line-soft);
+    border-left:3px solid var(--red); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .preq.ativo{ border-left-color:#2bd667; opacity:.75; }
+  .preq.contatado{ border-left-color:#e0a23f; }
+  .preq .p-ic{ width:46px; height:46px; border-radius:50%; background:var(--red); display:flex; align-items:center; justify-content:center; flex:none; }
+  .preq .p-ic svg{ width:22px; height:22px; fill:#fff; }
+  .preq .p-main{ flex:1; min-width:0; }
+  .preq .p-main b{ font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.02em; font-size:1.05rem; display:block; }
+  .preq .p-main span{ color:var(--muted); font-size:.9rem; }
+  .preq .p-tag{ font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.06em; font-size:10px; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .preq .p-tag.novo{ background:rgba(225,29,27,.16); color:var(--red); }
+  .preq .p-tag.contatado{ background:rgba(224,162,63,.16); color:#e0a23f; }
+  .preq .p-tag.ativo{ background:rgba(43,214,103,.16); color:#2bd667; }
+
+  .empty{ text-align:center; padding:70px 20px; color:var(--muted); }
+  .empty .big{ font-family:var(--ff-display); text-transform:uppercase; font-size:1.6rem; color:var(--cream-dim); margin:14px 0 6px; }
+
+  .note{ background:var(--surface); border:1px dashed var(--line); border-radius:12px; padding:16px 18px; margin-bottom:24px; font-size:.9rem; color:var(--muted); display:flex; gap:12px; align-items:flex-start; }
+  .note svg{ width:20px; height:20px; flex:none; color:var(--red); margin-top:2px; }
+
+  /* status segment in modal */
+  .stat-seg{ display:flex; gap:8px; }
+  .stat-seg button{ flex:1; padding:11px 0; border:1px solid var(--line); background:var(--bg-2); color:var(--muted); border-radius:8px;
+    font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.05em; font-size:13px; transition:.15s; }
+  .stat-seg button.on{ background:var(--red); color:#fff; border-color:var(--red); }
+
+  /* ===== LOCK SCREEN ===== */
+  .lock{ position:fixed; inset:0; z-index:200; background:var(--bg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+  .lock::before{ content:""; position:absolute; inset:0; opacity:.5;
+    background:radial-gradient(120% 90% at 50% -10%, rgba(225,29,27,.16), transparent 55%); }
+  .lock .box{ position:relative; z-index:1; width:min(360px,100%); text-align:center; }
+  .lock img{ width:84px; height:84px; border-radius:14px; margin:0 auto 22px; box-shadow:0 0 0 1px var(--line); }
+  .lock h1{ font-family:var(--ff-display); text-transform:uppercase; font-size:1.7rem; margin:0 0 6px; letter-spacing:.02em; }
+  .lock p{ color:var(--muted); margin:0 0 26px; font-family:var(--ff-cond); text-transform:uppercase; letter-spacing:.12em; font-size:13px; }
+  .pin-dots{ display:flex; gap:14px; justify-content:center; margin-bottom:30px; }
+  .pin-dots i{ width:16px; height:16px; border-radius:50%; border:2px solid var(--line); transition:.15s; }
+  .pin-dots i.fill{ background:var(--red); border-color:var(--red); }
+  .lock.err .pin-dots{ animation:shake .4s; }
+  .lock.err .pin-dots i{ border-color:var(--red); }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-7px)} 80%{transform:translateX(7px)} }
+  .keypad{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .key{ aspect-ratio:1.5; border:1px solid var(--line); background:var(--surface); color:var(--cream); border-radius:12px;
+    font-family:var(--ff-display); font-size:1.7rem; transition:.1s; }
+  .key:active{ background:var(--red); transform:scale(.96); }
+  .key.fn{ font-size:1.1rem; font-family:var(--ff-cond); color:var(--muted); }
+  .lock-err-msg{ color:var(--red); font-size:.85rem; height:18px; margin-top:16px; }
+
+  @media (max-width:560px){
+    .ag-stats{ grid-template-columns:1fr 1fr; }
+    .ag-stats .stat:last-child{ grid-column:span 2; }
+    .appt{ flex-wrap:wrap; }
+    .appt .a-price{ order:3; margin-left:auto; }
+    .appt .a-acts{ width:100%; justify-content:flex-end; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ===== LOCK SCREEN ===== -->
+<div class="lock" id="lock">
+  <div class="box">
+    <img src="assets/Dk_logo.jpg" alt="DK">
+    <h1>Área do barbeiro</h1>
+    <p>Digite o PIN de acesso</p>
+    <div class="pin-dots"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad">
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+      <button class="key fn" data-k="clear">Limpar</button><button class="key" data-k="0">0</button><button class="key fn" data-k="del">⌫</button>
+    </div>
+    <div class="lock-err-msg" id="lock-err"></div>
+  </div>
+</div>
+
+<!-- ===== APP (escondido até desbloquear) ===== -->
+<div id="app" style="display:none">
+<nav class="ag-nav">
+  <a class="left" href="index.html">
+    <img src="assets/Dk_logo.jpg" alt="DK">
+    <span><b>DK<span>.</span> Agenda</b><small>Painel do barbeiro</small></span>
+  </a>
+  <div class="right">
+    <button class="btn btn-red" id="add-btn">+ Encaixe</button>
+    <button class="logout" id="logout-btn" title="Sair">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ag-wrap">
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h0"/></svg>
+    <div>Tudo que o cliente marca no site cai aqui sozinho — você não precisa responder na hora. Edite no lápis ✎, conclua no ✓, cancele no ✕. Os pedidos de plano ficam na aba <b>Planos</b>.</div>
+  </div>
+
+  <div class="ag-stats">
+    <div class="stat"><b class="r" id="st-today">0</b><span>Hoje</span></div>
+    <div class="stat"><b id="st-week">0</b><span>Próximos 7 dias</span></div>
+    <div class="stat"><b id="st-rev">R$0</b><span>Previsto hoje</span></div>
+  </div>
+
+  <div class="ag-bar">
+    <div class="seg">
+      <button class="on" data-f="today">Hoje</button>
+      <button data-f="upcoming">Próximos</button>
+      <button data-f="all">Todos</button>
+      <button data-f="planos">Planos<span class="badge2" id="plan-badge" style="display:none">0</span></button>
+    </div>
+  </div>
+
+  <div id="ag-list"></div>
+</div>
+</div>
+
+<!-- modal encaixe / edição -->
+<div class="modal-root" id="m-add">
+  <div class="modal-bg"></div>
+  <div class="modal" style="width:min(440px,calc(100vw - 32px))">
+    <div class="modal-head"><h3 id="m-title">Encaixe manual</h3><button class="x" id="m-close" aria-label="Fechar">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Nome do cliente</label><input id="m-name" type="text" placeholder="Nome"></div>
+      <div class="field"><label>WhatsApp (opcional)</label><input id="m-phone" type="tel" placeholder="(19) 9XXXX-XXXX"></div>
+      <div class="field"><label>Serviço</label>
+        <select id="m-svc" style="width:100%;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);color:var(--cream);font-family:var(--ff-body);font-size:1rem"></select>
+      </div>
+      <div style="display:flex;gap:12px">
+        <div class="field" style="flex:1"><label>Data</label><input id="m-date" type="date"></div>
+        <div class="field" style="flex:1"><label>Hora</label><input id="m-time" type="time"></div>
+      </div>
+      <div class="field" id="m-status-wrap" style="display:none"><label>Status</label>
+        <div class="stat-seg" id="m-status">
+          <button data-s="confirmado" class="on">Confirmado</button>
+          <button data-s="concluido">Concluído</button>
+          <button data-s="cancelado">Cancelado</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-ghost" id="m-del" style="display:none">Excluir</button>
+        <button class="btn btn-red btn-block btn-lg" id="m-save">Adicionar à agenda</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+(function(){
+  const $=(s,c)=>(c||document).querySelector(s), $$=(s,c)=>[...(c||document).querySelectorAll(s)];
+  const STORE='dk_bookings', PLANS='dk_plan_requests', AUTH='dk_auth';
+  let filter='today', editingRef=null, editStatus='confirmado';
+
+  /* ============ LOCK / PIN ============ */
+  const lock=$('#lock'); let pin='';
+  function authed(){
+    const t=+localStorage.getItem(AUTH)||0;
+    return t && (Date.now()-t) < (DK.access.sessionHours*3600*1000);
+  }
+  function showApp(){ lock.style.display='none'; $('#app').style.display='block'; seed(); render(); }
+  function setDots(){ $$('.pin-dots i').forEach((d,i)=>d.classList.toggle('fill', i<pin.length)); }
+  function tryPin(){
+    if(pin===String(DK.access.pin)){ localStorage.setItem(AUTH, Date.now()); pin=''; setDots(); showApp(); }
+    else{ lock.classList.add('err'); $('#lock-err').textContent='PIN incorreto. Tente de novo.';
+      setTimeout(()=>{ lock.classList.remove('err'); pin=''; setDots(); },450); }
+  }
+  $$('.key').forEach(k=>k.onclick=()=>{
+    const v=k.dataset.k;
+    if(v==='del') pin=pin.slice(0,-1);
+    else if(v==='clear') pin='';
+    else if(pin.length<4){ pin+=v; }
+    setDots(); $('#lock-err').textContent='';
+    if(pin.length===4) setTimeout(tryPin,120);
+  });
+  document.addEventListener('keydown', e=>{
+    if(lock.style.display==='none') return;
+    if(/^[0-9]$/.test(e.key) && pin.length<4){ pin+=e.key; setDots(); if(pin.length===4) setTimeout(tryPin,120); }
+    else if(e.key==='Backspace'){ pin=pin.slice(0,-1); setDots(); }
+  });
+  $('#logout-btn').onclick=()=>{ localStorage.removeItem(AUTH); location.reload(); };
+
+  /* ============ STORE ============ */
+  function load(){ try{ return JSON.parse(localStorage.getItem(STORE)||'[]'); }catch(e){ return []; } }
+  function save(l){ localStorage.setItem(STORE, JSON.stringify(l)); }
+  function loadP(){ try{ return JSON.parse(localStorage.getItem(PLANS)||'[]'); }catch(e){ return []; } }
+  function saveP(l){ localStorage.setItem(PLANS, JSON.stringify(l)); }
+  function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  function seed(){
+    if(!localStorage.getItem('dk_seeded_plans')){
+      saveP(loadP().concat([
+        {ref:'PL000201', plan:'Premium', planId:'prem', price:'125,00', name:'Carlos Mendes', phone:'(19) 99555-7788', status:'novo', source:'site', createdAt:Date.now()-3600000},
+      ]));
+      localStorage.setItem('dk_seeded_plans','1');
+    }
+    if(localStorage.getItem('dk_seeded')) { updatePlanBadge(); return; }
+    const d=new Date(); const k=(off)=>{ const x=new Date(d); x.setDate(d.getDate()+off); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+    save(load().concat([
+      {ref:'DK000101', service:'Corte e Sobrancelha', serviceId:'corte_sobr', price:35, dateKey:k(0), time:'14:00', name:'Rafael Souza', phone:'(19) 99888-1122', status:'confirmado', source:'site'},
+      {ref:'DK000102', service:'Corte', serviceId:'corte', price:30, dateKey:k(0), time:'16:20', name:'Bruno Alves', phone:'(19) 99777-3344', status:'confirmado', source:'manual'},
+      {ref:'DK000103', service:'Corte', serviceId:'corte', price:30, dateKey:k(1), time:'10:00', name:'Diego Lima', phone:'(19) 99666-5566', status:'confirmado', source:'site'},
+    ]));
+    localStorage.setItem('dk_seeded','1'); updatePlanBadge();
+  }
+
+  const I={
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6M3 13a9 9 0 1 0 3-7"/></svg>',
+    edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+    crown:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4 4 5-6 5 6 4-4-2 12H5z"/></svg>',
+  };
+
+  function fmtDay(key){
+    const [y,m,d]=key.split('-').map(Number); const dt=new Date(y,m-1,d);
+    const tk=todayKey(); const tm=new Date(); tm.setDate(tm.getDate()+1);
+    const tmk=tm.getFullYear()+'-'+String(tm.getMonth()+1).padStart(2,'0')+'-'+String(tm.getDate()).padStart(2,'0');
+    let label=`${DK.dowNames[dt.getDay()]}, ${d} ${DK.monShort[m-1]}`;
+    if(key===tk) label='Hoje · '+label; else if(key===tmk) label='Amanhã · '+label;
+    return label;
+  }
+  function passFilter(b){ const tk=todayKey();
+    if(filter==='today') return b.dateKey===tk;
+    if(filter==='upcoming') return b.dateKey>=tk;
+    return true; }
+
+  function updatePlanBadge(){
+    const n=loadP().filter(p=>p.status==='novo').length;
+    const el=$('#plan-badge'); if(!el) return;
+    el.textContent=n; el.style.display=n?'block':'none';
+  }
+
+  function render(){
+    // stats sempre
+    const tk=todayKey(); const all2=load();
+    const todayList=all2.filter(b=>b.dateKey===tk && b.status!=='cancelado');
+    $('#st-today').textContent=todayList.length;
+    const wkEnd=new Date(); wkEnd.setDate(wkEnd.getDate()+7);
+    const wkEndK=wkEnd.getFullYear()+'-'+String(wkEnd.getMonth()+1).padStart(2,'0')+'-'+String(wkEnd.getDate()).padStart(2,'0');
+    $('#st-week').textContent=all2.filter(b=>b.dateKey>=tk && b.dateKey<=wkEndK && b.status!=='cancelado').length;
+    $('#st-rev').textContent='R$'+todayList.reduce((s,b)=>s+(+b.price||0),0);
+    updatePlanBadge();
+
+    const list=$('#ag-list');
+    if(filter==='planos'){ renderPlans(list); return; }
+
+    const all=load().filter(passFilter).sort((a,b)=> a.dateKey===b.dateKey ? a.time.localeCompare(b.time) : a.dateKey.localeCompare(b.dateKey));
+    if(!all.length){ list.innerHTML=`<div class="empty"><div class="big">Nada por aqui</div><div>Nenhum agendamento ${filter==='today'?'pra hoje':'neste filtro'}.</div></div>`; return; }
+    const groups={}; all.forEach(b=>{ (groups[b.dateKey]=groups[b.dateKey]||[]).push(b); });
+    list.innerHTML=Object.keys(groups).sort().map(key=>{
+      const items=groups[key];
+      return `<div class="day-group">
+        <div class="day-head"><h3>${fmtDay(key)}</h3><span class="count">${items.filter(b=>b.status!=='cancelado').length} agend.</span><span class="ln"></span></div>
+        ${items.map(apptHtml).join('')}</div>`;
+    }).join('');
+
+    $$('.appt').forEach(el=>{
+      const ref=el.dataset.ref;
+      const on=(n,fn)=>{ const b=el.querySelector('[data-act="'+n+'"]'); if(b) b.onclick=fn; };
+      on('done', ()=>setStatus(ref,'concluido'));
+      on('cancel', ()=>setStatus(ref,'cancelado'));
+      on('undo', ()=>setStatus(ref,'confirmado'));
+      on('edit', ()=>openEdit(ref));
+    });
+  }
+
+  function apptHtml(b){
+    const cls=b.status==='concluido'?'done':b.status==='cancelado'?'cancel':'';
+    const phone=(b.phone||'').replace(/\D/g,''); const wa=phone?`https://wa.me/55${phone.replace(/^55/,'')}`:null;
+    const acts=b.status==='confirmado'
+      ? `${wa?`<a class="ic-btn wa" href="${wa}" target="_blank" rel="noopener" title="WhatsApp">${DK.icon.wa}</a>`:''}
+         <button class="ic-btn" data-act="edit" title="Editar">${I.edit}</button>
+         <button class="ic-btn ok" data-act="done" title="Concluir">${I.check}</button>
+         <button class="ic-btn" data-act="cancel" title="Cancelar">${I.x}</button>`
+      : `<button class="ic-btn" data-act="edit" title="Editar">${I.edit}</button>
+         <button class="ic-btn" data-act="undo" title="Reativar">${I.undo}</button>`;
+    return `<div class="appt ${cls}" data-ref="${b.ref}">
+      <div class="a-time">${b.time}</div>
+      <div class="a-main"><b>${b.name}</b><span>${b.service} <span class="src">${b.source==='site'?'site':'manual'}</span></span></div>
+      <div class="a-price">R$${b.price}</div>
+      <div class="a-acts">${acts}</div></div>`;
+  }
+
+  function renderPlans(list){
+    const reqs=loadP().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    if(!reqs.length){ list.innerHTML=`<div class="empty"><div class="big">Nenhum pedido de plano</div><div>Quando alguém pedir um plano no site, aparece aqui.</div></div>`; return; }
+    list.innerHTML=`<div class="day-group"><div class="day-head"><h3>Pedidos de plano</h3><span class="count">${reqs.filter(r=>r.status==='novo').length} novos</span><span class="ln"></span></div>
+      ${reqs.map(preqHtml).join('')}</div>`;
+    $$('.preq').forEach(el=>{
+      const ref=el.dataset.ref;
+      const on=(n,fn)=>{ const b=el.querySelector('[data-act="'+n+'"]'); if(b) b.onclick=fn; };
+      on('contatado', ()=>setPlan(ref,'contatado'));
+      on('ativo', ()=>setPlan(ref,'ativo'));
+      on('reset', ()=>setPlan(ref,'novo'));
+      on('del', ()=>{ if(confirm('Excluir este pedido?')){ saveP(loadP().filter(r=>r.ref!==ref)); render(); toast('Pedido excluído'); } });
+    });
+  }
+  function preqHtml(r){
+    const phone=(r.phone||'').replace(/\D/g,''); const wa=phone?`https://wa.me/55${phone.replace(/^55/,'')}`:null;
+    const acts=`${wa?`<a class="ic-btn wa" href="${wa}" target="_blank" rel="noopener" title="WhatsApp">${DK.icon.wa}</a>`:''}
+      ${r.status!=='contatado'?`<button class="ic-btn" data-act="contatado" title="Marcar contatado">${I.undo}</button>`:''}
+      ${r.status!=='ativo'?`<button class="ic-btn ok" data-act="ativo" title="Ativar plano">${I.check}</button>`:`<button class="ic-btn" data-act="reset" title="Voltar p/ novo">${I.undo}</button>`}
+      <button class="ic-btn" data-act="del" title="Excluir">${I.trash}</button>`;
+    const tag={novo:'Novo',contatado:'Contatado',ativo:'Ativo'}[r.status]||'Novo';
+    return `<div class="preq ${r.status}" data-ref="${r.ref}">
+      <div class="p-ic">${I.crown}</div>
+      <div class="p-main"><b>${r.name}</b><span>Plano ${r.plan} · R$ ${r.price}/mês · ${r.phone||'sem telefone'}</span></div>
+      <span class="p-tag ${r.status}">${tag}</span>
+      <div class="a-acts">${acts}</div></div>`;
+  }
+  function setPlan(ref,status){ const l=loadP(); const r=l.find(x=>x.ref===ref); if(r){ r.status=status; saveP(l); render();
+    toast(status==='ativo'?'Plano ativado ✓':status==='contatado'?'Marcado como contatado':'Voltou para novo'); } }
+
+  function setStatus(ref,status){ const l=load(); const b=l.find(x=>x.ref===ref); if(b){ b.status=status; save(l); render();
+    toast(status==='concluido'?'Concluído ✓':status==='cancelado'?'Cancelado':'Reativado'); } }
+
+  let toastT; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+
+  /* filtros */
+  $$('.seg button').forEach(btn=>btn.onclick=()=>{ $$('.seg button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); filter=btn.dataset.f; render(); });
+
+  /* ============ MODAL add / edit ============ */
+  const ma=$('#m-add');
+  $('#m-svc').innerHTML=DK.services.flatMap(g=>g.items).map(s=>`<option value="${s.id}|${s.name}|${s.price}">${s.name} — R$${s.price}</option>`).join('');
+  $$('#m-status button').forEach(b=>b.onclick=()=>{ $$('#m-status button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); editStatus=b.dataset.s; });
+
+  function openAdd(){
+    editingRef=null; editStatus='confirmado';
+    $('#m-title').textContent='Encaixe manual'; $('#m-save').textContent='Adicionar à agenda';
+    $('#m-status-wrap').style.display='none'; $('#m-del').style.display='none';
+    $('#m-name').value=''; $('#m-phone').value=''; $('#m-svc').selectedIndex=0;
+    $('#m-date').value=todayKey(); $('#m-time').value='';
+    ma.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function openEdit(ref){
+    const b=load().find(x=>x.ref===ref); if(!b) return;
+    editingRef=ref; editStatus=b.status;
+    $('#m-title').textContent='Editar agendamento'; $('#m-save').textContent='Salvar alterações';
+    $('#m-status-wrap').style.display='block'; $('#m-del').style.display='block';
+    $('#m-name').value=b.name; $('#m-phone').value=b.phone||'';
+    const opt=[...$('#m-svc').options].find(o=>o.value.split('|')[0]===b.serviceId); if(opt) $('#m-svc').value=opt.value;
+    else { // serviço fora da lista (ex.: combinações antigas) — adiciona temporário
+      const o=document.createElement('option'); o.value=`${b.serviceId||'x'}|${b.service}|${b.price}`; o.textContent=`${b.service} — R$${b.price}`; o.selected=true; $('#m-svc').appendChild(o); }
+    $('#m-date').value=b.dateKey; $('#m-time').value=b.time;
+    $$('#m-status button').forEach(x=>x.classList.toggle('on', x.dataset.s===b.status));
+    ma.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeAdd(){ ma.classList.remove('open'); document.body.style.overflow=''; }
+  $('#add-btn').onclick=openAdd; $('#m-close').onclick=closeAdd; $('.modal-bg',ma).onclick=closeAdd;
+  $('#m-del').onclick=()=>{ if(editingRef && confirm('Excluir este agendamento?')){ save(load().filter(x=>x.ref!==editingRef)); closeAdd(); render(); toast('Agendamento excluído'); } };
+  $('#m-save').onclick=()=>{
+    const name=$('#m-name').value.trim(), date=$('#m-date').value, time=$('#m-time').value;
+    if(!name||!date||!time){ toast('Preencha nome, data e hora'); return; }
+    const [id,sname,price]=$('#m-svc').value.split('|');
+    const l=load();
+    if(editingRef){
+      const b=l.find(x=>x.ref===editingRef);
+      Object.assign(b,{ name, phone:$('#m-phone').value.trim(), service:sname, serviceId:id, price:+price, dateKey:date, time, status:editStatus });
+      save(l); closeAdd(); render(); toast('Alterações salvas ✓');
+    } else {
+      l.push({ ref:'DK'+Date.now().toString().slice(-6), service:sname, serviceId:id, price:+price, dateKey:date, time, name, phone:$('#m-phone').value.trim(), status:'confirmado', source:'manual', createdAt:Date.now() });
+      save(l); closeAdd();
+      filter='upcoming'; $$('.seg button').forEach(b=>b.classList.toggle('on', b.dataset.f==='upcoming'));
+      render(); toast('Encaixe adicionado ✓');
+    }
+  };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && ma.classList.contains('open')) closeAdd(); });
+
+  /* sincroniza entre abas */
+  window.addEventListener('storage', e=>{ if(e.key===STORE||e.key===PLANS) render(); });
+
+  /* start */
+  if(authed()) showApp(); else { setDots(); }
+})();
+</script>
+</body>
+</html>

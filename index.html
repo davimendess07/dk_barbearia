@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DK Barbearia — Rio Claro · Agende seu horário</title>
+<meta name="description" content="DK Barbearia em Rio Claro. Cortes, barba, planos mensais e agendamento online direto com o Kevão. Seu estilo, nossa missão.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" id="nav">
+  <a href="#topo" class="nav-logo">
+    <img src="assets/Dk_logo.jpg" alt="DK Barbearia">
+    <span><b>DK<span>.</span></b><small>Barbearia</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#planos">Planos</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#local">Localização</a>
+  </div>
+  <div class="nav-cta">
+    <a class="btn btn-ghost" href="#" data-wa="Olá! Vim pelo site da DK Barbearia.">WhatsApp</a>
+    <button class="btn btn-red" data-book>Agendar</button>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <a href="#topo" class="nav-logo" style="border:0;padding:0"><img src="assets/Dk_logo.jpg" alt=""><b style="font-size:22px">DK<span style="color:var(--red)">.</span></b></a>
+    <button class="btn btn-ghost" id="drawer-close" style="padding:8px 14px">Fechar</button>
+  </div>
+  <a href="#servicos">Serviços</a>
+  <a href="#planos">Planos</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#local">Localização</a>
+  <button class="btn btn-red btn-lg" data-book>Agendar horário</button>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <div class="hero-tag js-status"><span class="dot"></span><span class="txt">Agende online</span></div>
+      <h1>Seu estilo<span class="red">nossa missão.</span></h1>
+      <p class="lead">Corte, barba e acabamento de respeito no coração de Rio Claro. Agende em segundos — sem ligação, sem espera.</p>
+      <div class="hero-cta">
+        <button class="btn btn-red btn-lg" data-book>Agendar horário</button>
+        <a class="btn btn-wa btn-lg" href="#" data-wa="Olá! Vim pelo site da DK Barbearia e gostaria de tirar uma dúvida."><span class="icon" id="wa-ico"></span> WhatsApp</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>+1.2k</b><span>Cortes feitos</span></div>
+        <div><b>5,0★</b><span>Avaliação</span></div>
+        <div><b>7 dias</b><span>Quase toda semana</span></div>
+      </div>
+    </div>
+    <div class="hero-plate ph" data-label="Foto da fachada / cadeira — substituir">
+      <span class="tag">SUBIR FOTO</span>
+      <div class="badge">Rio Claro · SP</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SERVIÇOS ===================== -->
+<section class="pad" id="servicos">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Tabela de preços</span>
+      <h2>Serviços & <span class="red">valores</span></h2>
+      <p>Tudo o que você precisa pra manter o visual em dia. Clique em “Agendar” em qualquer serviço pra já reservar seu horário.</p>
+    </div>
+    <div class="svc-wrap" id="services-grid" data-reveal></div>
+  </div>
+</section>
+
+<!-- ===================== PLANOS ===================== -->
+<section class="pad-sm rules-band" id="planos">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Mensalidades</span>
+      <h2>Planos <span class="red">mensais</span></h2>
+      <p style="margin-left:auto;margin-right:auto">Escolha o plano ideal pra você e mantenha o corte sempre em dia, gastando menos.</p>
+    </div>
+    <div class="plans" id="plans-grid" data-reveal></div>
+  </div>
+</section>
+
+<!-- ===================== REGRAS ===================== -->
+<section class="pad" id="regras">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Como funciona</span>
+      <h2>Regras dos <span class="red">planos</span></h2>
+      <p style="margin-left:auto;margin-right:auto">Pra que seu plano funcione da melhor forma possível.</p>
+    </div>
+    <div class="rules" id="rules-grid" data-reveal></div>
+    <div class="rules-warn" data-reveal>
+      <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h0"/></svg>
+      <p>Cuidado com seu plano — ele foi feito pra facilitar sua rotina e manter <span class="r">seu visual sempre em dia.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA ===================== -->
+<section class="pad-sm rules-band" id="galeria">
+  <div class="wrap" style="margin-bottom:30px">
+    <div class="section-head" style="text-align:center;margin-bottom:10px" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Portfólio</span>
+      <h2>Nossos <span class="red">trabalhos</span></h2>
+      <p style="margin-left:auto;margin-right:auto">Uma amostra do que sai da cadeira. Passe o mouse pra pausar.</p>
+    </div>
+  </div>
+  <div class="marquee marquee-a" id="marquee-a"><div class="marquee-track"></div></div>
+  <div class="marquee marquee-b" id="marquee-b" style="margin-top:18px"><div class="marquee-track"></div></div>
+  <div class="gallery-follow" data-reveal>
+    <a class="btn btn-ghost" href="#" target="_blank" rel="noopener" onclick="this.href=DK.info.instagram"><span class="icon" id="insta-ico"></span> <span class="js-insta-handle">@dk_barber019</span></a>
+    <button class="btn btn-red" data-book>Quero esse corte</button>
+  </div>
+</section>
+
+<!-- ===================== SOBRE ===================== -->
+<section class="pad" id="sobre">
+  <div class="wrap about">
+    <div class="about-photo ph" data-label="Foto do Kevão / barbeiro — substituir" data-reveal><span class="tag">SUBIR FOTO</span></div>
+    <div data-reveal>
+      <span class="eyebrow">A barbearia</span>
+      <h2>Comandada pelo <span class="red">Kevão</span></h2>
+      <p>A <b>DK Barbearia</b> nasceu da paixão do <b>Kevin “Kevão” Godoy</b> pela barbearia e pelo atendimento bem feito. Cada cliente é recebido com hora marcada, técnica apurada e o cuidado de quem entende que um bom corte é cartão de visita.</p>
+      <p>Do clássico ao moderno: degradês, barba desenhada, luzes, pigmentação e os pacotes que combinam tudo. Profissionalismo, pontualidade e um resultado que dura a semana inteira.</p>
+      <div class="stats">
+        <div><b>100%</b><span>Por agendamento</span></div>
+        <div><b>12+</b><span>Serviços</span></div>
+        <div><b>3</b><span>Planos mensais</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AVALIAÇÕES ===================== -->
+<section class="pad-sm rules-band" id="avaliacoes">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Quem senta na cadeira</span>
+      <h2>O que dizem os <span class="red">clientes</span></h2>
+    </div>
+    <div class="reviews" id="reviews-grid" data-reveal></div>
+  </div>
+</section>
+
+<!-- ===================== LOCALIZAÇÃO ===================== -->
+<section class="pad" id="local">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Onde estamos</span>
+      <h2>Localização & <span class="red">horários</span></h2>
+    </div>
+    <div class="loc" data-reveal>
+      <div class="loc-map">
+        <iframe src="https://www.google.com/maps?q=Rua+4,+2634,+Vila+Oper%C3%A1ria,+Rio+Claro+-+SP&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa DK Barbearia"></iframe>
+      </div>
+      <div class="loc-info">
+        <div class="loc-row">
+          <span class="ic" id="pin-ico"></span>
+          <div><b>Endereço</b><span>Rua 4, Nº 2634 — Vila Operária<br>Rio Claro · SP</span></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic" id="phone-ico"></span>
+          <div><b>Telefone / WhatsApp</b><span class="js-phone">(19) 97419-4258</span></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic" id="clock-ico"></span>
+          <div style="flex:1">
+            <b>Horário de funcionamento</b>
+            <ul class="hours-tbl" id="hours-list"></ul>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+          <button class="btn btn-red" data-book>Agendar horário</button>
+          <a class="btn btn-ghost" href="https://www.google.com/maps?q=Rua+4,+2634,+Vila+Oper%C3%A1ria,+Rio+Claro+-+SP" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><img src="assets/Dk_logo.jpg" alt="DK Barbearia"><b>DK <span>Barbearia</span></b></div>
+        <p style="color:var(--muted);max-width:34ch">Seu estilo, nossa missão. Corte, barba e atitude no coração de Rio Claro.</p>
+        <a class="btn btn-wa" href="#" data-wa="Olá! Vim pelo site da DK Barbearia." style="margin-top:12px"><span class="icon" id="wa-ico2"></span> Chamar no WhatsApp</a>
+      </div>
+      <div>
+        <h5>Navegação</h5>
+        <a class="fl" href="#servicos">Serviços & preços</a>
+        <a class="fl" href="#planos">Planos mensais</a>
+        <a class="fl" href="#galeria">Galeria</a>
+        <a class="fl" href="#sobre">Sobre</a>
+        <a class="fl" href="#local">Localização</a>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <a class="fl js-phone" href="#" data-wa="Olá! Vim pelo site da DK Barbearia.">(19) 97419-4258</a>
+        <a class="fl js-insta" href="https://www.instagram.com/dk_barber019/" target="_blank" rel="noopener"><span class="js-insta-handle">@dk_barber019</span></a>
+        <span class="fl" style="cursor:default">Rua 4, Nº 2634 — Vila Operária</span>
+        <span class="fl" style="cursor:default">Rio Claro · SP</span>
+        <a class="fl" href="agenda.html" style="color:var(--faint);font-size:.8rem;margin-top:10px">· Painel do barbeiro</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DK Barbearia. Todos os direitos reservados.</span>
+      <span>Agendamento online · <a href="#" data-book>Marque seu horário</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- sticky mobile CTA -->
+<div class="sticky-cta">
+  <a class="btn btn-wa" href="#" data-wa="Olá! Vim pelo site da DK Barbearia.">WhatsApp</a>
+  <button class="btn btn-red" data-book>Agendar horário</button>
+</div>
+
+<!-- ===================== MODAL DE PLANO ===================== -->
+<div class="modal-root" id="dk-plan">
+  <div class="modal-bg"></div>
+  <div class="modal" style="width:min(460px,calc(100vw - 32px))">
+    <div class="modal-head">
+      <div><h3 id="pl-title">Plano</h3><div id="pl-sub" style="font-family:var(--ff-cond);color:var(--red);letter-spacing:.04em;font-size:14px"></div></div>
+      <button class="x" id="pl-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="pl-step-form">
+        <ul class="plan-perks" id="pl-perks"></ul>
+        <p class="step-title" style="margin-top:20px">Deixe seu contato — o Kevão confirma a ativação</p>
+        <div class="field"><label>Seu nome</label><input id="pl-name" type="text" placeholder="Ex: João Silva" autocomplete="name"></div>
+        <div class="field"><label>Seu WhatsApp</label><input id="pl-phone" type="tel" placeholder="(19) 9XXXX-XXXX" autocomplete="tel"></div>
+        <div id="pl-err" style="display:none;color:var(--red);font-size:.88rem;margin-bottom:12px">Preencha nome e um WhatsApp válido.</div>
+        <button class="btn btn-red btn-block btn-lg" id="pl-submit">Pedir esse plano</button>
+      </div>
+      <div id="pl-step-ok" style="display:none">
+        <div class="success">
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-11"/></svg></div>
+          <h3>Pedido enviado!</h3>
+          <p><span id="pl-plan-name">Plano</span> · ref <span class="ref" id="pl-ref">—</span></p>
+          <div class="success-note">Seu pedido <b>caiu no painel do Kevão</b>. Ele entra em contato pra ativar — sem pressa, sem ficar esperando resposta agora.</div>
+          <a class="btn btn-wa btn-block btn-lg" id="pl-wa" href="#" target="_blank" rel="noopener" style="margin-bottom:10px">Mandar no WhatsApp também</a>
+          <button class="btn btn-ghost btn-block" id="pl-done">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL DE AGENDAMENTO ===================== -->
+<div class="modal-root" id="dk-modal">
+  <div class="modal-bg"></div>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Agendar horário</h3>
+      <button class="x" id="dk-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="steps"><span class="s on"></span><span class="s"></span><span class="s"></span></div>
+    <div class="modal-body">
+
+      <!-- passo 1: serviço -->
+      <div class="step active" id="dk-step-service">
+        <p class="step-title">1 · Escolha um ou mais serviços</p>
+        <div class="opts"></div>
+        <div class="svc-total" id="svc-total" style="display:none"></div>
+      </div>
+
+      <!-- passo 2: dia + horário -->
+      <div class="step" id="dk-step-when">
+        <p class="step-title">2 · Escolha o dia</p>
+        <div class="date-row"></div>
+        <p class="step-title">Horários disponíveis</p>
+        <div class="slots"></div>
+        <div class="slots-empty">Escolha um dia acima para ver os horários.</div>
+      </div>
+
+      <!-- passo 3: dados -->
+      <div class="step" id="dk-step-info">
+        <p class="step-title">3 · Seus dados</p>
+        <div class="summary">
+          <div class="srow"><span>Serviço</span><b id="sum-svc">—</b></div>
+          <div class="srow"><span>Quando</span><b id="sum-when">—</b></div>
+          <div class="srow"><span>Valor</span><b class="price" id="sum-price">—</b></div>
+        </div>
+        <div class="field"><label>Seu nome</label><input id="dk-name" type="text" placeholder="Ex: João Silva" autocomplete="name"></div>
+        <div class="field"><label>Seu WhatsApp</label><input id="dk-phone" type="tel" placeholder="(19) 9XXXX-XXXX" autocomplete="tel"></div>
+      </div>
+
+      <!-- passo 4: sucesso -->
+      <div class="step" id="dk-step-success">
+        <div class="success">
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-11"/></svg></div>
+          <h3>Horário reservado!</h3>
+          <p id="dk-success-when">—</p>
+          <p>Código: <span class="ref" id="dk-success-ref">—</span></p>
+          <div class="success-note">Seu horário <b>já está confirmado</b> na agenda do Kevão — não precisa esperar resposta. Guarde seu comprovante com todos os detalhes e o lembrete:</div>
+          <a class="btn btn-red btn-block btn-lg" id="dk-comprovante" href="#" target="_blank" rel="noopener" style="margin-bottom:10px">Ver meu comprovante</a>
+          <a class="btn btn-wa btn-block" id="dk-wa-barber" href="#" target="_blank" rel="noopener">Avisar o Kevão no WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- rodapé de navegação -->
+      <div class="modal-foot" id="dk-nav-foot">
+        <button class="btn btn-ghost" id="dk-back" style="flex:0 0 auto;visibility:hidden">Voltar</button>
+        <button class="btn btn-red" id="dk-next" disabled style="opacity:.45">Continuar</button>
+      </div>
+      <div class="modal-foot" id="dk-done-foot" style="display:none">
+        <button class="btn btn-ghost btn-block" id="dk-done">Fechar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script src="assets/booking.js"></script>
+<script src="assets/plans.js"></script>
+<script>
+  // injeta ícones soltos + alterna rodapé do modal por passo
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const set=(id,svg)=>{ const e=document.getElementById(id); if(e) e.innerHTML=svg; };
+    set('wa-ico', DK.icon.wa); set('wa-ico2', DK.icon.wa);
+    set('insta-ico', DK.icon.insta);
+    set('pin-ico', DK.icon.pin); set('phone-ico', DK.icon.phone); set('clock-ico', DK.icon.clock);
+    // mostra rodapé "Fechar" só no passo de sucesso
+    const obs=new MutationObserver(()=>{
+      const ok=document.getElementById('dk-step-success').classList.contains('active');
+      document.getElementById('dk-nav-foot').style.display = ok?'none':'flex';
+      document.getElementById('dk-done-foot').style.display = ok?'flex':'none';
+    });
+    obs.observe(document.getElementById('dk-step-success'),{attributes:true,attributeFilter:['class']});
+  });
+</script>
+</body>
+</html>
